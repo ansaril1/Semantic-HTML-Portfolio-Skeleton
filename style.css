@@ -327,6 +327,9 @@ body.dark-mode #projects article h3 {
   #projects article {
     margin: 0;
   }
+  .project-gallery {
+  grid-template-columns: repeat(2, 1fr);
+  } 
 }
 
 /* ------------------------------
@@ -349,6 +352,9 @@ body.dark-mode #projects article h3 {
 
   #projects article {
     padding: 30px;
+  }
+  .project-gallery {
+  grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -386,4 +392,54 @@ body.dark-mode #projects article h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Case study image styling */
+main section figure {
+  margin: 1.5rem 0;
+}
+
+main section figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+main section figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Project photo gallery */
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.project-gallery figure {
+  margin: 0;
+}
+
+.project-gallery img:hover {
+  transform: scale(1.04);
+}
+.project-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
 }
