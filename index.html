@@ -1,153 +1,240 @@
+```html
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Larry's Information Science Portfolio</title>
-    <meta name="description" content="Larry's Information Science Portfolio">
+
+    <title>Larry Ansari | Information Science Portfolio</title>
+    <meta
+      name="description"
+      content="The portfolio of Larry Ansari, an Information Science student at Michigan State University, featuring personal, technical, and automotive projects."
+    >
+
     <link rel="stylesheet" href="style.css">
   </head>
+
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header>
       <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
           Dark Mode
         </button>
       </nav>
     </header>
-    <main>
+
+    <main id="main-content">
+      <!-- Introduction -->
       <section id="home" aria-labelledby="home-heading">
-        <h1 id="home-heading">
-          Welcome to Larry's Information Science Portfolio
-        </h1>
+        <p class="eyebrow">Information Science • Technology • Creative Projects</p>
+
+        <h1 id="home-heading">Hi, I'm Larry Ansari.</h1>
+
         <p>
-          I'm Larry, I am studying Information Science at Michigan State
-          University and minoring in Business. This is my fifth year here.
+          I'm an Information Science student at Michigan State University
+          pursuing a minor in Business. I'm interested in the intersection
+          of technology, design, and problem-solving.
         </p>
 
         <p>
-          This is my portfolio, which will hold all of my projects I will be
-          working on for MI349.
+          This portfolio showcases projects that reflect my interests,
+          technical skills, and the things I enjoy building and learning
+          outside the classroom.
         </p>
 
-        <figure>
-          <img src="images/mustang.JPG" alt="A picture of a mustang">
+        <figure class="hero-image">
+          <img
+            src="images/mustang/mustang-hero.jpg"
+            alt="Red 1984 Ford Mustang GT photographed from the rear"
+          >
           <figcaption>
-            My 1984 Ford Mustang, one of the projects I currently have.
+            Mindless — my 1984 Ford Mustang GT project.
           </figcaption>
         </figure>
       </section>
+
+      <!-- About -->
       <section id="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">About Me</h2>
+        <h2 id="about-heading">A Little About Me</h2>
+
         <p>
-          I chose to go down the route of media and information specifically
-          because of this class. I believe what I learn from this class will put
-          me in a very good position to get a job anywhere. Companies need
-          websites, right?
+          I chose Information Science because I enjoy understanding how
+          technology can solve problems and improve the way people interact
+          with information. I'm particularly interested in how thoughtful
+          design and practical technology come together to create useful
+          experiences.
         </p>
-        <h3>My Interests</h3>
+
+        <p>
+          Outside of school, I spend much of my time exploring different
+          interests, learning new skills, and working on personal projects.
+          Whether I'm troubleshooting a car, building a computer, or creating
+          content, I enjoy the process of figuring things out.
+        </p>
+
+        <h3>Things I'm Interested In</h3>
+
         <ul>
           <li>
-            Anything automotive related. Whether it's working on cars, driving
-            around, or talking about them. I'm down!
+            <strong>Automotive:</strong> Working on cars, learning about
+            mechanical systems, and exploring vehicle modifications.
           </li>
+
           <li>
-            Weight lifting. I go to the gym 5-6 times a week. Sometimes by
-            myself, but mostly with a friend or two.
+            <strong>Technology:</strong> Building and upgrading computers,
+            exploring hardware, and learning about software.
           </li>
+
           <li>
-            Playing video games. My two main games that I play currently are
-            Elden Ring (Top 10 game of all time) and Forza Horizon 6.
+            <strong>Videography:</strong> Creating content and managing
+            social media for the MSU Automotive Club.
           </li>
+
           <li>
-            Building and specing PCs. I built my computer back in 2020. My
-            family came together for my birthday and gave me the money to build
-            one and I've been upgrading it ever since.
+            <strong>Gaming:</strong> Playing games such as Elden Ring and
+            Forza Horizon 6.
           </li>
+
           <li>
-            I've started to take up videography, as I am the social media
-            manager for MSU Automotive Club. We'll see where it goes. It's been
-            fun since I've started it.
+            <strong>Fitness:</strong> Strength training and staying active.
           </li>
         </ul>
       </section>
+
+      <!-- Projects -->
       <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">My Projects</h2>
-        <article>
-          <h3>1984 Ford Mustang</h3>
-          <p>
-            My 1984 Ford Mustang I've named "Mindless". I picked it up mid
-            August of this year. For the last month and a half I've been trying
-            to diagnose why it'll shut off on me randomly. I've went through
-            just about every electrical connection in the engine bay and
-            ignition system to fix the problem. Last week I threw in the towel
-            and it is now at a shop being inspected (I miss it already.)
-          </p>
-        </article>
-        <article>
-          <h3>2013 Nissan Altima</h3>
-          <p>
-            My 2013 Nissan Altima. It's my first car that my parents got me when
-            I was a senior in high school. Didn't really have much of a say as
-            to what car they got me, so I worked with what I had. I've named it
-            "Altimonster" because of it's recognizable big wheels that stick
-            outside of the fender like a monster truck (They were an impulsive
-            buy when I had a little christmas money. I also didn't know my
-            recommended fitment for the car. Lesson learned.) It is currently my
-            daily driver while the Mustang is now my "fun" car.
-          </p>
-        </article>
-        <article>
-          <h3>Gaming PC</h3>
-          <p>
-            As mentioned before, I built a gaming PC. It's still an ongoing
-            project that I would like to keep upgrading, however, computer part
-            prices have inflated like you wouldn't believe in the last few years
-            due to the boom of artificial intelligence. Just three years ago,
-            two sticks of eight gigabytes of ram costed about 60-70$ (and that
-            was for the good ones). Nowadays, those same sticks of ram have
-            tripled in price. Sad time to be into PCs.
-          </p>
-        </article>
-      </section>
-        <section id="contact" aria-labelledby="contact-heading">
-            <h2 id="contact-heading">Contact Me</h2>
+        <h2 id="projects-heading">Featured Projects</h2>
+
+        <p>
+          A collection of personal projects that demonstrate my interests
+          in problem-solving, technology, and creative experimentation.
+        </p>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <figure>
+              <img
+                src="images/mustang/mustang-hero.jpg"
+                alt="Rear three-quarter view of a red 1984 Ford Mustang GT"
+                loading="lazy"
+              >
+            </figure>
+
+            <p class="project-category">Automotive • Restoration</p>
+
+            <h3>Mindless — 1984 Ford Mustang GT</h3>
+
             <p>
-                You can find me on:
+              A hands-on automotive project focused on diagnosing,
+              maintaining, and improving a classic Foxbody Mustang.
+              Recent work has involved investigating intermittent
+              shutdowns and troubleshooting the ignition and electrical
+              systems.
             </p>
-            <ul>
-              <li>
-                <a href="https://www.instagram.com/tre2fly_/">Instagram</a>
-              </li>
-              <li>
-                <a href="https://www.tiktok.com/@tre2fly_">TikTok</a>
-              </li>
-              <li>
-                <a href="https://www.facebook.com/profile.php?id=100078649461634">Facebook</a>
-              </li>
-              <li>
-                <a href="https://app.joinhandshake.com/profiles/gmzug7">Handshake</a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/larry-ansari-2a22932b8/?isSelfProfile=true">LinkedIn</a>
-              </li>
-              <li>
-                <a href="https://github.com/ansaril1">GitHub</a>
-              </li>
-              <li>
-                <a href="https://app.netlify.com/teams/ansaril1/projects">Netlify</a>
-              </li>
-            </ul>
-        </section>
+          </article>
+
+          <article class="project-card">
+            <figure>
+              <img
+                src="images/altima/altima-hero.jpg"
+                alt="White 2013 Nissan Altima with aftermarket wheels"
+                loading="lazy"
+              >
+            </figure>
+
+            <p class="project-category">Automotive • Customization</p>
+
+            <h3>Altimonster — 2013 Nissan Altima</h3>
+
+            <p>
+              My first car and an ongoing customization project.
+              Modifications include aftermarket AVID1 wheels, suspension
+              changes, a cold-air intake, and exhaust modifications.
+              The project has been a learning experience in fitment,
+              vehicle styling, and working within practical limitations.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <figure>
+              <img
+                src="images/mustang/mustang-front.jpg"
+                alt="Front view of the red Mustang GT in a garage"
+                loading="lazy"
+              >
+            </figure>
+
+            <p class="project-category">Technology • Hardware</p>
+
+            <h3>Gaming PC Build</h3>
+
+            <p>
+              An ongoing personal computer project that began with
+              building my first PC in 2020. Since then, I've continued
+              upgrading hardware, exploring different components, and
+              learning more about computer performance and compatibility.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Let's Connect</h2>
+
+        <p>
+          Interested in connecting or learning more about my work?
+          Find me on the platforms below.
+        </p>
+
+        <ul class="social-links">
+          <li>
+            <a href="https://www.instagram.com/tre2fly_/">Instagram</a>
+          </li>
+
+          <li>
+            <a href="https://www.tiktok.com/@tre2fly_">TikTok</a>
+          </li>
+
+          <li>
+            <a href="https://www.facebook.com/profile.php?id=100078649461634">Facebook</a>
+          </li>
+
+          <li>
+            <a href="https://app.joinhandshake.com/profiles/gmzug7">Handshake</a>
+          </li>
+
+          <li>
+            <a href="https://www.linkedin.com/in/larry-ansari-2a22932b8/">LinkedIn</a>
+          </li>
+
+          <li>
+            <a href="https://github.com/ansaril1">GitHub</a>
+          </li>
+        </ul>
+      </section>
     </main>
+
     <footer>
-        <p>&copy; 2026 Larry. All rights reserved.</p>
+      <p>&copy; 2026 Larry Ansari. All rights reserved.</p>
     </footer>
+
     <script src="https://unpkg.com/scrollreveal" defer></script>
     <script src="script.js" defer></script>
   </body>
 </html>
+```
