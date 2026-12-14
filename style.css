@@ -240,3 +240,44 @@ create the requested layout.
     }
 }
 
+/* Dark Mode Color Palette */
+body.dark-mode {
+    --background-color: #181818;
+    --surface-color: #242424;
+    --primary-color: #e14a4a;
+    --accent-color: #f5f5f5;
+    --text-color: #f2f2f2;
+    --muted-color: #bdbdbd;
+    --border-color: #444444;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Smooth color transitions */
+body,
+header,
+section,
+article,
+footer {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+#theme-toggle {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background-color: white;
+    color: #b90000;
+}
+
+#theme-toggle:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
