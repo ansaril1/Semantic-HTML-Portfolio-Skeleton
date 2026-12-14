@@ -1,283 +1,389 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* ------------------------------
+   1. Global Styles
+------------------------------ */
 
 :root {
-  --background-color: #fffbf0;
-  --surface-color: #ffffff;
-  --primary-color: #b90000;
-  --accent-color: #000000;
-  --text-color: #222222;
-  --muted-color: #666666;
-  --border-color: #d6d0c4;
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --background: #fffbf0;
+  --surface: #ffffff;
+  --primary: #b90000;
+  --primary-hover: #920000;
+  --text: #222222;
+  --muted: #666666;
+  --border: #dedbd2;
+  --nav-background: #171717;
+  --nav-text: #ffffff;
+  --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: "Poppins", sans-serif;
-  line-height: 1.6;
-  padding: 1rem;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
+
+body {
+  margin: 0 auto;
+  max-width: 1400px;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--primary);
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* ------------------------------
+   2. Navigation
+------------------------------ */
 
 header {
-  background-color: var(--primary-color);
-  color: var(--surface-color);
-  padding: 2rem;
-  text-align: center;
-  border-bottom: 4px solid var(--accent-color);
-  box-shadow: var(--shadow);
-}
-
-h1 {
-  margin: 0;
-  font-size: 2.5rem;
-  letter-spacing: 1px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-background);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 nav {
-  margin-top: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 nav ul {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
   display: flex;
-  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
-}
-
-nav li {
+  gap: 25px;
+  list-style: none;
+  padding: 0;
   margin: 0;
 }
 
 nav a {
-  color: var(--surface-color);
+  color: var(--nav-text);
   text-decoration: none;
   font-weight: bold;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
 }
 
 nav a:hover {
-  background-color: var(--accent-color);
-  color: var(--surface-color);
+  color: #ff7777;
 }
 
-img {
-  width: 800px;
-  max-width: 100%;
-  height: auto;
-  border: 3px solid var(--primary-color);
+#theme-toggle {
+  padding: 9px 16px;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ------------------------------
+   3. Main Layout
+------------------------------ */
+
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 65px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 4px;
+  margin-top: 10px;
+  background: var(--primary);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin-bottom: 18px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* ------------------------------
+   4. Home Section
+------------------------------ */
+
+#home {
+  padding-top: 85px;
+}
+
+#home h1 {
+  max-width: 800px;
+  color: var(--primary);
+}
+
+#home figure {
+  margin: 35px 0 0;
+}
+
+#home img {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
   border-radius: 10px;
   box-shadow: var(--shadow);
 }
 
-main {
-  max-width: 1000px;
-  margin: 2rem auto;
-  padding: 0 2rem;
+figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-section {
-  background-color: var(--surface-color);
-  margin-bottom: 2rem;
-  padding: 2rem;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+/* ------------------------------
+   5. About Section
+------------------------------ */
+
+#about ul {
+  padding-left: 25px;
+}
+
+#about li {
+  margin-bottom: 16px;
+}
+
+/* ------------------------------
+   6. Projects Section
+------------------------------ */
+
+#projects article {
+  margin: 30px 0;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 8px;
   box-shadow: var(--shadow);
 }
 
-h2 {
-  color: var(--primary-color);
-  font-size: 2rem;
+#projects article h3 {
   margin-top: 0;
-  margin-bottom: 1rem;
-  border-bottom: 2px solid var(--accent-color);
-  padding-bottom: 0.5rem;
+  color: var(--primary);
 }
 
-p {
-  color: var(--text-color);
-  font-size: 1.05rem;
-  margin-bottom: 1rem;
+#projects article p:last-child {
+  margin-bottom: 0;
 }
 
-article {
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  background-color: var(--background-color);
-  border-left: 5px solid var(--accent-color);
-  border-radius: 8px;
+/* ------------------------------
+   7. Contact Section
+------------------------------ */
+
+#contact ul {
+  padding-left: 22px;
 }
 
-h3 {
-  color: var(--primary-color);
-  margin-top: 0;
-  font-size: 1.4rem;
+#contact li {
+  margin-bottom: 12px;
 }
 
-a {
-  color: var(--primary-color);
+#contact a {
   font-weight: bold;
 }
 
-a:hover {
-  color: var(--accent-color);
-}
-
-figure {
-  margin: 2rem 0;
-  text-align: center;
-}
-
-figcaption {
-  color: var(--muted-color);
-  font-style: italic;
-  margin-top: 0.75rem;
-}
-
-ul {
-  line-height: 1.8;
-}
+/* ------------------------------
+   8. Footer
+------------------------------ */
 
 footer {
-  background-color: var(--primary-color);
-  color: var(--surface-color);
+  padding: 25px;
+  background: var(--nav-background);
+  color: white;
   text-align: center;
-  padding: 2rem;
-  margin-top: 2rem;
-  border-top: 4px solid var(--accent-color);
 }
 
-footer a {
-  color: var(--surface-color);
-  text-decoration: none;
+footer p {
+  margin: 0;
 }
 
-footer a:hover {
-  color: var(--accent-color);
-  text-decoration: underline;
+/* ------------------------------
+   9. Skip Link
+------------------------------ */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 15px;
+  background: white;
+  color: black;
 }
 
-figure img {
-  transition: transform 0.3s ease;
+.skip-link:focus {
+  top: 10px;
 }
 
-figure img:hover {
-  transform: scale(1.02);
-}
+/* ------------------------------
+   10. Dark Mode
+------------------------------ */
 
-/*
-AI Prompt Used:
-
-Make responsive CSS styling for my personal portfolio website's Projects area.
-The section has an ID of "projects" and has three article items after the h2 heading. 
-To develop a responsive layout that stacks project cards on smaller screens and shows them in many columns when there is enough screen space, use CSS Grid. 
-Make sure the header covers the entire grid's width.
-
-Prioritize mobile devices and incorporate min-width media queries for tablet, desktop, and large desktop screen sizes. 
-The design should keep the current color scheme of red, black, and cream, avoid horizontal overflow, and retain uniform spacing.
-Just produce CSS. Don't add extraneous HTML components or change the HTML structure.
-
-AI-generated CSS output:
-
-The following CSS uses CSS Grid, grid-column, and responsive media queries to
-create the requested layout.
-*/
-
-#projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-#projects h2 {
-  grid-column: 1 / -1;
-}
-
-/* Tablet breakpoint */
-@media (min-width: 600px) {
-    body {
-        padding: 2rem;
-    }
-
-    #projects {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Desktop breakpoint */
-@media (min-width: 900px) {
-    body {
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    #projects {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-/* Large desktop breakpoint */
-@media (min-width: 1200px) {
-    #projects {
-        gap: 2rem;
-    }
-
-    main {
-        padding: 2rem;
-    }
-
-    h1 {
-        font-size: 2.5rem;
-    }
-}
-
-/* Dark Mode Color Palette */
 body.dark-mode {
-    --background-color: #181818;
-    --surface-color: #242424;
-    --primary-color: #e14a4a;
-    --accent-color: #f5f5f5;
-    --text-color: #f2f2f2;
-    --muted-color: #bdbdbd;
-    --border-color: #444444;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --background: #171717;
+  --surface: #242424;
+  --text: #f2f2f2;
+  --muted: #bbbbbb;
+  --border: #444444;
+  --primary: #ff5555;
+  --primary-hover: #ff8888;
+  --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Smooth color transitions */
-body,
-header,
-section,
-article,
-footer {
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-#theme-toggle {
-    background-color: transparent;
-    color: white;
-    border: 2px solid white;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+body.dark-mode #home h1,
+body.dark-mode #projects article h3 {
+  color: var(--primary);
 }
 
-#theme-toggle:hover {
-    background-color: white;
-    color: #b90000;
+/* ------------------------------
+   11. Tablet: 600px+
+------------------------------ */
+
+@media (min-width: 600px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+
+  #projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #projects h2,
+  #projects > p {
+    grid-column: 1 / -1;
+  }
+
+  #projects article {
+    margin: 0;
+  }
 }
 
-#theme-toggle:focus-visible {
-    outline: 3px solid var(--accent-color);
-    outline-offset: 3px;
+/* ------------------------------
+   12. Desktop: 900px+
+------------------------------ */
+
+@media (min-width: 900px) {
+  main {
+    width: 85%;
+  }
+
+  #projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #projects h2,
+  #projects > p {
+    grid-column: 1 / -1;
+  }
+
+  #projects article {
+    padding: 30px;
+  }
+}
+
+/* ------------------------------
+   13. Large Desktop: 1200px+
+------------------------------ */
+
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  section {
+    padding: 95px 0;
+  }
+
+  #home {
+    padding-top: 110px;
+  }
+}
+
+/* ------------------------------
+   14. Reduced Motion
+------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

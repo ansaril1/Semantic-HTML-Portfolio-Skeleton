@@ -1,55 +1,84 @@
-// Find the theme toggle button
-const themeToggle = document.querySelector("#theme-toggle");
 
-// Check whether the user previously selected dark mode
-const savedTheme = localStorage.getItem("theme");
+// ------------------------------
+// 1. Dark Mode Toggle
+// ------------------------------
 
+const themeToggle = document.getElementById("theme-toggle");
+
+// Check whether the browser supports saved preferences.
+let savedTheme = null;
+
+try {
+  savedTheme = localStorage.getItem("theme");
+} catch (error) {
+  console.warn("Unable to access saved theme preference.");
+}
+
+// Apply the saved theme.
 if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
+  document.body.classList.add("dark-mode");
 }
 
-// Update the button based on the current theme
+// Update the button's appearance and accessibility information.
 function updateThemeButton() {
-    const isDark = document.body.classList.contains("dark-mode");
+  const isDarkMode = document.body.classList.contains("dark-mode");
 
-    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
-    themeToggle.setAttribute("aria-pressed", String(isDark));
+  if (themeToggle) {
+    themeToggle.textContent = isDarkMode ? "Light Mode" : "Dark Mode";
     themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light mode" : "Switch to dark mode"
+      "aria-label",
+      isDarkMode ? "Switch to light mode" : "Switch to dark mode"
     );
+    themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+  }
 }
 
-// Switch between light and dark mode when clicked
-themeToggle.addEventListener("click", () => {
+// Set the initial button state.
+updateThemeButton();
+
+// Toggle between light and dark themes.
+if (themeToggle) {
+  themeToggle.addEventListener("click", function () {
     document.body.classList.toggle("dark-mode");
 
-    const isDark = document.body.classList.contains("dark-mode");
+    const isDarkMode = document.body.classList.contains("dark-mode");
 
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    try {
+      localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    } catch (error) {
+      console.warn("Unable to save theme preference.");
+    }
 
     updateThemeButton();
-});
+  });
+}
 
-// Set the correct button label when the page loads
-updateThemeButton();
-// Initialize ScrollReveal animations
-if (window.ScrollReveal) {
-    const sr = ScrollReveal({
-        distance: "30px",
-        duration: 700,
-        easing: "ease-out",
-        origin: "bottom",
-        reset: false
-    });
 
-    // Reveal major sections as the user scrolls
-    sr.reveal("#about, #projects, #contact", {
-        interval: 150
-    });
+// ------------------------------
+// 2. ScrollReveal Animations
+// ------------------------------
 
-    // Reveal individual project cards
-    sr.reveal("#projects article", {
-        interval: 150
-    });
+// Respect the user's reduced-motion preference.
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+// Only initialize animations when the library is available
+// and the user has not requested reduced motion.
+if (window.ScrollReveal && !prefersReducedMotion) {
+  const reveal = ScrollReveal({
+    distance: "25px",
+    duration: 700,
+    easing: "ease-out",
+    origin: "bottom",
+    reset: false
+  });
+
+  reveal.reveal("#about, #projects, #contact", {
+    interval: 150
+  });
+
+  reveal.reveal("#projects article", {
+    interval: 150
+  });
 }
